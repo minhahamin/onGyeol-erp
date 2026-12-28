@@ -1,7 +1,8 @@
-import { createContext, useContext, useState, type ReactNode } from 'react'
+import { createContext, useContext, useEffect, useState, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { api } from './api'
 import { Icon } from './icons'
+import { toast } from './toast'
 
 type Cell = string | number | null
 type Tone = 'gray' | 'blue' | 'green' | 'amber' | 'red' | 'violet'
@@ -144,5 +145,8 @@ export function useAction(after?: () => void) {
   return { busy, error, run }
 }
 
-export const ErrorText = ({ children }: { children: string }) =>
-  children ? <p className="error" role="alert">{children}</p> : null
+/** 화면의 오류 상태를 toast로 알린다. */
+export function ErrorText({ children }: { children: string }) {
+  useEffect(() => { if (children) toast.error(children) }, [children])
+  return null
+}

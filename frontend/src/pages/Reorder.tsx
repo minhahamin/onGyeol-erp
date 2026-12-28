@@ -16,7 +16,7 @@ export default function Reorder() {
     <Card title="발주 추천">
       <p className="muted">최근 90일 자재 사용량, 납기, 입고 예정, 미출고 수주(BOM 환산)로 계산합니다. 수량은 고쳐서 발주할 수 있습니다.</p>
       <ErrorText>{error || action.error}</ErrorText>
-      {data?.length === 0 && <p className="ok">지금 발주할 자재는 없습니다.</p>}
+      {data?.length === 0 && <p className="muted">지금 발주할 자재는 없습니다.</p>}
       {list.shown.map(s => {
         const value = qty[s.item_id] ?? String(s.qty)
         const count = Number(value)

@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import { num, useLoad, won, ymd, type Role } from '../api'
+import { confirmToast, toast } from '../toast'
 import { Badge, Card, ErrorText, Table, useAction } from '../ui'
 
 type Row = { code: string; name: string; amount: number }
@@ -43,7 +44,10 @@ export default function Accounting({ role }: { role: Role }) {
         {data?.closed && <Badge tone="green">마감 완료</Badge>}
         {data && !data.closed && role === 'admin' && month < ymd().slice(0, 7) && (
           <button className="ghost" disabled={action.busy}
-            onClick={() => confirm(`${month}을 마감할까요? 마감한 달에는 전표를 쓸 수 없고 되돌릴 수 없습니다.`) && action.run(`/accounting/close?month=${month}`)}>
+            onClick={async () => {
+              if (await confirmToast(`${month}을 마감할까요? 마감한 달에는 전표를 쓸 수 없고 되돌릴 수 없습니다.`)
+                && await action.run(`/accounting/close?month=${month}`)) toast.success(`${month}을 마감했습니다.`)
+            }}>
             월 마감
           </button>
         )}
@@ -104,7 +108,10 @@ export default function Accounting({ role }: { role: Role }) {
               actions={i => {
                 const j = journals.data[i]
                 return j.reversed ? <Badge tone="gray">취소됨</Badge> : j.auto ? null : <button className="small ghost" disabled={action.busy}
-                  onClick={() => confirm('반대 전표를 작성해 취소할까요?') && action.run(`/accounting/journals/${j.id}/reverse`)}>취소</button>
+                  onClick={async () => {
+                    if (await confirmToast('반대 전표를 작성해 취소할까요?')
+                      && await action.run(`/accounting/journals/${j.id}/reverse`)) toast.success('전표를 취소했습니다.')
+                  }}>취소</button>
               }} />
           </Card>
         </>

@@ -1,4 +1,4 @@
-import { useState, type FormEvent, type ReactNode } from 'react'
+import { useEffect, useState, type FormEvent, type ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter, NavLink, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css'
@@ -18,6 +18,7 @@ import Orders from './pages/Orders'
 import Production from './pages/Production'
 import Reorder from './pages/Reorder'
 import './styles.css'
+import { dismissConfirms, Toaster } from './toast'
 import { ErrorText } from './ui'
 
 const ROLE_LABEL: Record<Role, string> = { admin: '관리자', sales: '영업', scm: '구매·생산', hr: '인사', acct: '회계', staff: '직원' }
@@ -93,6 +94,7 @@ function Shell({ user, onLogout }: { user: User; onLogout: () => void }) {
   const allowed = MENU.filter(m => m.roles.includes(user.role))
   const path = useLocation().pathname
   const current = allowed.find(m => m.path === path)
+  useEffect(() => dismissConfirms, [path]) // 화면을 옮기거나 로그아웃하면 확인 물음을 닫는다.
   // AI 도우미는 접힌 상태가 기본이고, 화면 종류별로 마지막 선택을 기억한다.
   const mode = path === '/' ? 'chat' : 'work'
   const [choice, setChoice] = useState<{ chat?: boolean; work?: boolean }>({})
@@ -175,4 +177,4 @@ function App() {
   )
 }
 
-createRoot(document.getElementById('root')!).render(<App />)
+createRoot(document.getElementById('root')!).render(<><App /><Toaster /></>)

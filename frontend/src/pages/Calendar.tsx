@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { api, CATEGORY, useLoad, ymd, type CalendarEvent } from '../api'
 import { Icon } from '../icons'
+import { confirmToast, toast } from '../toast'
 import { Badge, Card, ErrorText, useAction, usePaging } from '../ui'
 
 const DAYS = ['일', '월', '화', '수', '목', '금', '토']
@@ -33,10 +34,11 @@ export default function Calendar() {
     if (await action.run('/events', form)) setForm(blank(selected))
   }
   const remove = async (event: CalendarEvent) => {
-    if (!confirm(`'${event.title}' 일정을 삭제할까요?`)) return
+    if (!await confirmToast(`'${event.title}' 일정을 삭제할까요?`)) return
     try {
-      await api(`/events/${event.id}`, 'DELETE')
       setRemoveError('')
+      await api(`/events/${event.id}`, 'DELETE')
+      toast.success('일정을 삭제했습니다.')
       events.reload()
     } catch (e) {
       setRemoveError((e as Error).message)

@@ -10,13 +10,91 @@
 무료 인스턴스라 한동안 접속이 없으면 첫 화면이 50초 이상 걸릴 수 있고, 다시 켜질 때 데이터가 초기화됩니다.
 데모 계정은 누구나 쓰는 공개 계정이므로 실제 정보를 입력하지 마세요.
 
+## 화면
+
+### 홈
+
+**로그인** — 데모 계정 버튼으로 역할별 화면을 바로 둘러봅니다.
+
 ![로그인](docs/screenshots/login.jpg)
 
-![대시보드](docs/screenshots/home.jpg)
+**AI 도우미: 조회** — 말로 물으면 답과 차트, 표를 함께 보여줍니다. 대화는 계정별로 저장됩니다.
 
-| 말로 조회 | 말로 발주 초안 |
-|---|---|
-| ![조회](docs/screenshots/ask.jpg) | ![초안](docs/screenshots/draft.jpg) |
+![AI 도우미: 조회](docs/screenshots/ask.jpg)
+
+**AI 도우미: 발주 초안** — 초안만 만들고, 버튼을 눌러야 저장합니다.
+
+![AI 도우미: 발주 초안](docs/screenshots/draft.jpg)
+
+**대시보드** — 매출·미수금·손익과 확인이 필요한 징후, 다가오는 일정입니다.
+
+![대시보드](docs/screenshots/dashboard.jpg)
+
+**일정관리** — 직접 등록한 일정과 휴가·생산·급여일이 함께 보입니다.
+
+![일정관리](docs/screenshots/calendar.jpg)
+
+### 기준정보
+
+**거래처관리** — 판매 거래처와 공급처를 등록·수정합니다.
+
+![거래처관리](docs/screenshots/partners.jpg)
+
+**품목관리** — 자재와 완제품의 단가, 안전재고, 납기를 관리합니다.
+
+![품목관리](docs/screenshots/items.jpg)
+
+**BOM 관리** — 제품별 자재 구성과 자재비율을 편집합니다.
+
+![BOM 관리](docs/screenshots/boms.jpg)
+
+### 유통
+
+**수주·출고** — 수주 등록부터 출고, 수금까지 처리합니다.
+
+![수주·출고](docs/screenshots/sales.jpg)
+
+**발주·입고** — 100만원 이상은 관리자 승인 뒤 입고합니다.
+
+![발주·입고](docs/screenshots/purchases.jpg)
+
+**발주 추천** — 사용량과 납기, 미출고 수주로 계산하고 근거를 보여줍니다.
+
+![발주 추천](docs/screenshots/reorder.jpg)
+
+### 제조
+
+**생산** — 작업지시를 완료하면 자재가 빠지고 완제품이 들어옵니다.
+
+![생산](docs/screenshots/production.jpg)
+
+**재고** — 현재고와 입출고 이력, 재고 조정입니다.
+
+![재고](docs/screenshots/inventory.jpg)
+
+### 경영지원
+
+**회계관리: 재무제표** — 손익계산서와 재무상태표입니다.
+
+![회계관리: 재무제표](docs/screenshots/accounting.jpg)
+
+**회계관리: 전표** — 업무 처리에서 만들어진 자동 분개와 지급 전표입니다.
+
+![회계관리: 전표](docs/screenshots/journals.jpg)
+
+**인사·급여** — 직원 현황, 휴가 결재, 급여 계산·확정입니다.
+
+![인사·급여](docs/screenshots/hr.jpg)
+
+**내 근무** — 출퇴근, 휴가 신청, 급여 명세서입니다.
+
+![내 근무](docs/screenshots/me.jpg)
+
+### 공통
+
+**알림** — 오류·완료 알림과 확인 물음은 오른쪽 위 toast로 보여줍니다.
+
+![알림](docs/screenshots/toast.jpg)
 
 ## AI 기능
 
@@ -52,9 +130,7 @@ flowchart LR
 | 인사·급여 | 출퇴근, 연차·무급 휴가 결재, 월 급여 계산·확정, 명세서 |
 | 회계 | 입출고·수금·지급·급여 자동 분개, 지급 전표, 손익계산서, 재무상태표, 역분개, 월 마감 |
 | 일정 | 회의·납품 일정, 승인된 휴가·생산 계획·급여일 자동 표시 |
-| 공통 | 역할별 권한, 대시보드, 상태 배지, 페이징, CSV 내려받기, 접는 사이드바 |
-
-![수주](docs/screenshots/sales.jpg)
+| 공통 | 역할별 권한, 대시보드, 상태 배지, 페이징, CSV 내려받기, 접는 사이드바, toast 알림 |
 
 ## 설계에서 신경 쓴 점
 

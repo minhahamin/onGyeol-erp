@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { api, useLoad, ymd, type Role, type User } from '../api'
 import { BarChart, type Point } from '../charts'
 import { Icon } from '../icons'
+import { confirmToast, toast } from '../toast'
 import { Badge, Card, ErrorText, Table, useAction, usePaging } from '../ui'
 
 type Answer = {
@@ -37,7 +38,7 @@ function Reply({ turn, onUsed }: { turn: Turn & { answer: Answer }; onUsed: () =
         )}
         {answer.draft && (turn.used
           ? <p className="ok">이 초안은 등록했습니다. <Link to={answer.draft.kind === 'sale' ? '/sales' : '/purchases'}>목록에서 보기</Link></p>
-          : <button disabled={create.busy} onClick={() => create.run(`/chats/messages/${turn.id}/confirm`)}>이 내용으로 만들기</button>)}
+          : <button disabled={create.busy} onClick={async () => { if (await create.run(`/chats/messages/${turn.id}/confirm`)) toast.success('등록했습니다.') }}>이 내용으로 만들기</button>)}
         <ErrorText>{create.error}</ErrorText>
         {answer.link && <p><Link to={answer.link}>자세히 보기 →</Link></p>}
       </div>
@@ -72,9 +73,11 @@ export default function Chat({ user }: { user: User }) {
     }
   }
   const remove = async (session: Session) => {
-    if (!confirm(`'${session.title}' 대화를 삭제할까요?`)) return
+    if (!await confirmToast(`'${session.title}' 대화를 삭제할까요?`)) return
     try {
+      setError('')
       await api(`/chats/${session.id}`, 'DELETE')
+      toast.success('대화를 삭제했습니다.')
       if (session.id === chatId) reset(null)
       sessions.reload()
     } catch (e) {

@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { useLoad, won, type Item } from '../api'
 import { Icon } from '../icons'
+import { toast } from '../toast'
 import { Card, ErrorText, Table, useAction } from '../ui'
 
 type Bom = { id: number; name: string; price: number; material_cost: number; lines: { material_id: number; name: string; qty: number; unit: string }[] }
@@ -11,17 +12,16 @@ export default function Boms() {
   const items = useLoad<Item[]>('/items', [])
   const [product, setProduct] = useState<Bom | null>(null)
   const [lines, setLines] = useState<Draft[]>([])
-  const [saved, setSaved] = useState(false)
-  const action = useAction(() => { setSaved(true); boms.reload() })
+  const action = useAction(() => { toast.success('BOM을 저장했습니다.'); boms.reload() })
   const materials = items.data.filter(i => i.kind === 'material')
   const cost = lines.reduce((t, l) => t + (materials.find(m => m.id === Number(l.material_id))?.price ?? 0) * Number(l.qty), 0)
 
   const edit = (bom: Bom) => {
-    setProduct(bom); setSaved(false)
+    setProduct(bom)
     setLines(bom.lines.map(l => ({ material_id: String(l.material_id), qty: String(l.qty) })))
     scrollTo(0, 0)
   }
-  const change = (index: number, patch: Partial<Draft>) => { setSaved(false); setLines(lines.map((l, i) => i === index ? { ...l, ...patch } : l)) }
+  const change = (index: number, patch: Partial<Draft>) => { setLines(lines.map((l, i) => i === index ? { ...l, ...patch } : l)) }
   const submit = (e: FormEvent) => {
     e.preventDefault()
     action.run(`/boms/${product!.id}`, { lines: lines.map(l => ({ material_id: Number(l.material_id), qty: Number(l.qty) })) }, 'PUT')
@@ -38,14 +38,13 @@ export default function Boms() {
                   {materials.map(m => <option key={m.id} value={m.id}>{m.name} ({won(m.price)}/{m.unit})</option>)}
                 </select></label>
                 <label>소요량<input type="number" required min={1} max={10000} value={line.qty} onChange={e => change(i, { qty: e.target.value })} /></label>
-                <button type="button" className="icon" aria-label="자재 빼기" onClick={() => { setSaved(false); setLines(lines.filter((_, j) => j !== i)) }}><Icon name="trash" /></button>
+                <button type="button" className="icon" aria-label="자재 빼기" onClick={() => { setLines(lines.filter((_, j) => j !== i)) }}><Icon name="trash" /></button>
               </div>
             ))}
             <p>자재비 <b>{won(cost)}</b> <span className="muted">판매가의 {product.price ? Math.round((cost / product.price) * 100) : 0}%</span></p>
             <div className="row">
               <button type="button" className="ghost" onClick={() => setLines([...lines, { material_id: '', qty: '1' }])}><Icon name="plus" size={16} />자재 추가</button>
               <button disabled={action.busy}>BOM 저장</button>
-              {saved && <span className="ok">저장했습니다.</span>}
             </div>
             <ErrorText>{action.error}</ErrorText>
           </form>

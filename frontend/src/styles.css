@@ -275,3 +275,15 @@ button.chip:hover:not(:disabled) { background: var(--brand-soft); border-color: 
 @media (max-width: 760px) {
   .collapsed aside nav, .collapsed aside .who { display: none; }
 }
+
+/* toast */
+.toaster { position: fixed; z-index: 50; top: 16px; right: 16px; display: flex; flex-direction: column; gap: 8px; width: min(360px, calc(100vw - 32px)); }
+.toast { display: flex; align-items: flex-start; gap: 10px; padding: 12px 14px; background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--brand); border-radius: 10px; box-shadow: 0 8px 24px #1c206026; animation: toast-in .18s ease-out; }
+.toast p { flex: 1; margin: 0; font-size: 13.5px; line-height: 1.5; }
+.toast.success { border-left-color: #2e9e5b; }
+.toast.error { border-left-color: #d4434e; }
+.toast.confirm { flex-direction: column; }
+.toast.confirm > div { display: flex; gap: 8px; align-self: flex-end; }
+.toast .close { background: none; color: var(--muted); padding: 0 2px; min-height: 0; height: auto; font-size: 18px; line-height: 1; }
+@keyframes toast-in { from { opacity: 0; transform: translateY(-8px); } }
+@media (prefers-reduced-motion: reduce) { .toast { animation: none; } }
