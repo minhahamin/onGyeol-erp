@@ -5,6 +5,11 @@
 근태 → 휴가 → 급여, 그리고 회계 전표까지 하나로 이었습니다.
 **포트폴리오용 데모이며 모든 데이터는 가상입니다.**
 
+**데모:** https://ongyeol-erp.onrender.com (로그인 화면의 데모 계정 버튼 사용)
+
+무료 인스턴스라 한동안 접속이 없으면 첫 화면이 50초 이상 걸릴 수 있고, 다시 켜질 때 데이터가 초기화됩니다.
+데모 계정은 누구나 쓰는 공개 계정이므로 실제 정보를 입력하지 마세요.
+
 ![로그인](docs/screenshots/login.jpg)
 
 ![대시보드](docs/screenshots/home.jpg)
@@ -89,7 +94,7 @@ http://localhost:5200 에서 로그인 화면의 데모 계정 버튼을 누릅�
 ## 기술 스택
 
 FastAPI, SQLAlchemy 2, SQLite, React, TypeScript, Vite, pytest, Claude API(선택).
-`Dockerfile`과 `render.yaml`로 Render에 올릴 수 있게 구성했습니다.
+`Dockerfile`과 `render.yaml`로 Render에 배포했습니다.
 
 ## 한계와 다음 과제
 
@@ -102,4 +107,3 @@ FastAPI, SQLAlchemy 2, SQLite, React, TypeScript, Vite, pytest, Claude API(선�
 - 페이징은 화면에서 나눕니다. 서버는 목록을 통째로 보내므로 데이터가 많아지면 서버 페이징이 필요합니다.
 - 부분 입고·출고, 직원 등록 화면은 없습니다.
 - 로그인 시도 제한, DB 마이그레이션, 화면 자동 테스트가 없습니다.
-- Docker 이미지는 직접 빌드해 확인하지 않았습니다.
